@@ -127,7 +127,7 @@
 .alarm-time p { margin: 5px 0 0; color: var(--muted-strong); font-size: 13px; }
 .alarm-message { display: flex; align-items: center; gap: 10px; margin: 0; padding-top: 15px; border-top: 1px solid #d4e1d4; font-size: 15px; font-weight: 500; }
 .alarm-message svg { color: var(--primary); }
-.alarm-med { height: 90px; display: flex; align-items: center; gap: 14px; padding: 12px; border: 1px solid var(--primary); border-radius: 20px; background: #fff; }
+.alarm-med { min-height: 90px; display: flex; align-items: center; gap: 14px; padding: 12px; border: 1px solid var(--primary); border-radius: 20px; background: #fff; }
 .alarm-med .chip { align-self: center; padding: 7px 10px; background: #edf1ea; }
 .med-identity { display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 4px; text-align: center; }
 .med-identity h1 { margin: 0; font-size: 32px; font-weight: 600; }
@@ -233,8 +233,33 @@
 .link-card strong { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--ink); font-size: 15px; font-weight: 600; }
 .task-row.done { opacity: .7; }
 
+button, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.screen-scroll { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.week-calendar button, .week-picker button { flex: 0 1 42px; min-width: 0; }
+.week-picker button { height: auto; aspect-ratio: 1; }
+
+/* Em celulares (ou telas baixas) o app ocupa a tela toda: sem moldura, sem barra
+   de status falsa e respeitando as áreas seguras do aparelho. */
 @media (max-width: 460px), (max-height: 760px) {
-  .app-shell { display: block; padding: 0; }
-  .phone { width: 100%; height: 100svh; max-height: 100svh; border-radius: 0; box-shadow: none; }
-  .role-switch { top: auto; bottom: 6px; left: 8px; padding: 4px 8px; font-size: 11px; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  .app-shell { display: block; min-height: 0; padding: 0; background: var(--bg); }
+  .phone { width: 100%; max-width: 520px; height: 100vh; height: 100dvh; max-height: none; margin: 0 auto; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); border-radius: 0; box-shadow: none; }
+  .status-bar { display: none; }
+  .screen-content { padding-top: 20px; }
+  .home-indicator { flex-basis: calc(36px + env(safe-area-inset-bottom)); }
+  .home-indicator span { display: none; }
+  .role-switch { top: auto; bottom: calc(env(safe-area-inset-bottom) + 6px); left: 50%; padding: 5px 12px; transform: translateX(-50%); font-size: 12px; }
+  .sheet-backdrop { padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(112px + env(safe-area-inset-bottom)); }
+  /* Campos com 16px ou mais evitam o zoom automático do iOS ao digitar. */
+  .edit-card input, .edit-card textarea { font-size: 16px; }
+}
+
+@media (max-width: 360px) {
+  .screen-content { padding-left: 16px; padding-right: 16px; }
+  .page-title h1, .med-head h1 { font-size: 26px; }
+  .big-button { height: 88px; font-size: 28px; }
+  .alarm-time strong { font-size: 52px; }
+  .info-row strong, .dose-card strong { font-size: 21px; }
+  .card-row { gap: 10px; }
 }
