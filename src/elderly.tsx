@@ -15,7 +15,7 @@ export function AlarmScreen({ state }: { state: AppState }) {
 
   return (
     <Phone>
-      <Screen>
+      <Screen footer={<button className="big-button" type="button" onClick={start} disabled={!meds.length}>Começar <ArrowRight size={52} strokeWidth={2.2} /></button>}>
         <section className="alarm-card">
           <div className="alarm-time"><strong>{Number(hour)}:{minute}<small> AM</small></strong><p>Domingo, 18 de Outubro</p></div>
           <p className="alarm-message"><AlarmClock size={20} />Hora de se cuidar!</p>
@@ -31,7 +31,6 @@ export function AlarmScreen({ state }: { state: AppState }) {
           ))}
         </section>
         <div className="grow" />
-        <button className="big-button" type="button" onClick={start} disabled={!meds.length}>Começar <ArrowRight size={52} strokeWidth={2.2} /></button>
         <button className="text-link" type="button" onClick={() => navigate('/idoso/hoje')}>Ver os horários de hoje</button>
       </Screen>
     </Phone>
@@ -69,7 +68,9 @@ export function TakeScreen({ state, update, id, params }: { state: AppState; upd
 
   return (
     <Phone>
-      <Screen>
+      <Screen fit footer={mode === 'ver'
+        ? <button className="big-button" type="button" onClick={() => navigate(from)}>Voltar</button>
+        : <button className="big-button" type="button" onClick={take}>Tomar</button>}>
         <section className="med-identity">
           <MedThumb med={med} size={80} />
           <h1>{med.name}</h1>
@@ -83,9 +84,6 @@ export function TakeScreen({ state, update, id, params }: { state: AppState; upd
           <IconTile><Info size={22} /></IconTile><strong>Informação</strong><Chevron />
         </button>
         {med.box && <figure className="package-photo"><img src={med.box} alt={`Caixa de ${med.name}`} /></figure>}
-        {mode === 'ver'
-          ? <button className="big-button" type="button" onClick={() => navigate(from)}>Voltar</button>
-          : <button className="big-button" type="button" onClick={take}>Tomar</button>}
       </Screen>
       {sheet === 'info' && (
         <Sheet onClose={() => setSheet(null)}>

@@ -41,10 +41,11 @@ function StatusBar({ time }: { time: string }) {
   )
 }
 
-export function Screen({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
+/** `fit` encolhe o conteúdo flexível (como fotos) para caber na tela antes de rolar. */
+export function Screen({ children, footer, fit }: { children: ReactNode; footer?: ReactNode; fit?: boolean }) {
   return (
     <>
-      <div className="screen-scroll"><div className="screen-content">{children}</div></div>
+      <div className="screen-scroll"><div className={`screen-content ${fit ? 'fit' : ''}`}>{children}</div></div>
       {footer && <footer className="screen-actions">{footer}</footer>}
       <div className="home-indicator"><span /></div>
     </>
