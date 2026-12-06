@@ -81,13 +81,13 @@ export const initialState: AppState = {
     { id: 'pai', name: 'Pai', of: 'do Pai', fullName: 'José da Silva', age: '78', address: 'Rua das Flores, 123 · Centro', phone: '(11) 98765-4321' },
   ],
   medicines: [
-    { id: 'amoxicilina', name: 'Amoxicilina', strength: '500 mg', form: 'Comprimido', description: 'Antibiótico para a sinusite. Tomar 3 vezes ao dia, depois das refeições, por 7 dias.', photo: '/assets/pill-amoxicilina.jpg', box: '/assets/box-amoxicilina.jpg', stock: 3, perDay: 3 },
-    { id: 'pantoprazol', name: 'Pantoprazol', strength: '40 mg', form: 'Cápsula', description: 'Protetor do estômago. Tomar em jejum, antes do café da manhã.', box: '/assets/box-pantoprazol.png', stock: 5, perDay: 2 },
-    { id: 'bromoprida', name: 'Bromoprida', strength: '10 mg', form: 'Comprimido', description: 'Remédio para o enjoo. Prescrição do gastro.', photo: '/assets/pill-bromoprida.jpg', box: '/assets/box-bromoprida.png', stock: 12, perDay: 2 },
+    { id: 'amoxicilina', name: 'Amoxicilina', strength: '500 mg', form: 'Comprimido', description: 'Antibiótico para a sinusite. Tomar 3 vezes ao dia, depois das refeições, por 7 dias.', photo: 'assets/pill-amoxicilina.jpg', box: 'assets/box-amoxicilina.jpg', stock: 3, perDay: 3 },
+    { id: 'pantoprazol', name: 'Pantoprazol', strength: '40 mg', form: 'Cápsula', description: 'Protetor do estômago. Tomar em jejum, antes do café da manhã.', box: 'assets/box-pantoprazol.png', stock: 5, perDay: 2 },
+    { id: 'bromoprida', name: 'Bromoprida', strength: '10 mg', form: 'Comprimido', description: 'Remédio para o enjoo. Prescrição do gastro.', photo: 'assets/pill-bromoprida.jpg', box: 'assets/box-bromoprida.png', stock: 12, perDay: 2 },
     { id: 'losartana', name: 'Losartana', strength: '50 mg', form: 'Comprimido', description: 'Controle da pressão arterial. Tomar todos os dias no mesmo horário.', stock: 20, perDay: 2 },
     { id: 'metformina', name: 'Metformina', strength: '850 mg', form: 'Comprimido', description: 'Controle do açúcar no sangue. Tomar junto com as refeições.', stock: 0, perDay: 2 },
     { id: 'sinvastatina', name: 'Sinvastatina', strength: '20 mg', form: 'Comprimido', description: 'Controle do colesterol. Tomar à noite.', stock: 0, perDay: 1 },
-    { id: 'loratadina', name: 'Loratadina', strength: '10 mg', form: 'Comprimido', description: 'Antialérgico. Tomar 1 vez ao dia.', box: '/assets/box-loratadina.png', stock: 15, perDay: 1 },
+    { id: 'loratadina', name: 'Loratadina', strength: '10 mg', form: 'Comprimido', description: 'Antialérgico. Tomar 1 vez ao dia.', box: 'assets/box-loratadina.png', stock: 15, perDay: 1 },
     { id: 'cetoprofeno', name: 'Cetoprofeno', strength: '50 mg', form: 'Cápsula', description: 'Anti-inflamatório para dor no joelho. Tomar depois do jantar.', stock: 20, perDay: 1 },
   ],
   slots: [
