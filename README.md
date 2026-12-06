@@ -47,6 +47,11 @@ correspondente. As telas seguem o arquivo do Figma (páginas *Idoso* e
 O cenário do protótipo é sábado, 17 de outubro, às 20:00. O botão **Trocar
 perfil**, no canto da tela, volta à escolha entre idoso e cuidador.
 
+O app é um PWA: no celular, use **Adicionar à tela inicial** (Safari) ou
+**Instalar app** (Chrome) para abri-lo em tela cheia. Depois do primeiro
+acesso, ele também funciona sem internet. O service worker só é ativado no
+build de produção (`npm run build`), não no `npm run dev`.
+
 Para apagar os dados salvos e começar novamente, use **Restaurar dados de
 exemplo** na tela inicial ou limpe os dados do site no navegador.
 
